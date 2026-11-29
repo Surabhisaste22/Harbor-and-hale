@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+    color: #1F2937;
+    background-color: #F7F3EA;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Merriweather', Georgia, serif;
+    color: #12263F;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #B8382E;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .ribbon-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background-color: #B8382E;
+    color: #F7F3EA;
+    padding: 0.25rem 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  }
+
+  .fade-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 520ms ease-out, transform 520ms ease-out;
+  }
+
+  .fade-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
